@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佐久間医院 | 耳鼻咽喉科 – 巣鴨</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50:  #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+    --gray-50:  #F8F9FA;
+    --gray-100: #F1EFE8;
+    --gray-200: #D3D1C7;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --white: #ffffff;
+    --font: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo img {
+    height: 40px;
+    width: auto;
+  }
+
+  .logo-text .name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gray-800);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .logo-text .specialty {
+    font-size: 12px;
+    color: var(--gray-600);
+  }
+
+  nav { display: flex; gap: 2rem; }
+
+  nav a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--gray-600);
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--teal-600); }
+
+  .header-tel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-400);
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .header-tel:hover { background: var(--teal-600); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--teal-50) 0%, #f0fdf8 100%);
+    padding: 80px 1.5rem;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    border: 1px solid var(--teal-100);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--gray-800);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 span { color: var(--teal-600); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--gray-600);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--teal-400);
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--teal-600); }
+
+  .btn-outline {
+    border: 2px solid var(--teal-400);
+    color: var(--teal-600);
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--teal-50); }
+
+  /* Hero card */
+  .hero-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .hero-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-600);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hours-table { width: 100%; }
+  .hours-table tr { border-bottom: 1px solid var(--gray-100); }
+  .hours-table td { padding: 10px 0; font-size: 14px; }
+  .hours-table td:first-child { color: var(--gray-600); width: 100px; }
+  .hours-table td:last-child { font-weight: 600; }
+
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+  .dot-open { background: var(--teal-400); }
+  .dot-closed { background: #e24b4a; }
+
+  /* ===== PHOTO GALLERY STRIP ===== */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .photo-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-strip img:hover { transform: scale(1.05); }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 80px 1.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-600);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== FEATURES ===== */
+  .features { background: var(--white); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: box-shadow 0.2s;
+  }
+
+  .feature-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.2rem;
+  }
+
+  .feature-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--gray-800);
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+  }
+
+  /* ===== DOCTOR SECTION ===== */
+  .doctor {
+    background: var(--teal-50);
+  }
+
+  .doctor-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .doctor-photo {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .doctor-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .doctor-content .doctor-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 0.3rem;
+  }
+
+  .doctor-content .doctor-title {
+    font-size: 14px;
+    color: var(--teal-600);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .doctor-content p {
+    font-size: 15px;
+    color: var(--gray-600);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .doctor-banner {
+    margin-top: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .doctor-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--gray-50); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .service-item {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .service-num {
+    width: 36px;
+    height: 36px;
+    background: var(--teal-400);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .service-item h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--gray-800);
+  }
+
+  .service-item p {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* ===== CLINIC INTERIOR ===== */
+  .interior {
+    background: var(--white);
+  }
+
+  .interior-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .interior-img {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.08);
+  }
+
+  .interior-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .interior-content h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 1rem;
+  }
+
+  .interior-content p {
+    font-size: 15px;
+    color: var(--gray-600);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .interior-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .interior-list li {
+    font-size: 14px;
+    color: var(--gray-800);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .interior-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--teal-400);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== ACCESS ===== */
+  .access { background: var(--gray-50); }
+
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .access-info-group { margin-bottom: 1.5rem; }
+
+  .access-info-group h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-600);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+  }
+
+  .access-info-group p {
+    font-size: 15px;
+    color: var(--gray-800);
+    line-height: 1.7;
+  }
+
+  .map-placeholder {
+    background: var(--gray-100);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 340px;
+  }
+
+  .map-placeholder iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--teal-900);
+    color: #a7d8c8;
+    padding: 0 1.5rem 3rem;
+  }
+
+  .footer-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .footer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand .name {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    color: #a7d8c8;
+    line-height: 1.9;
+    display: block;
+    text-decoration: none;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    font-size: 12px;
+    color: #7bb8a7;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .photo-strip { grid-template-columns: repeat(2, 1fr); height: 280px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .doctor-inner { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .interior-grid { grid-template-columns: 1fr; }
+    .access-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/logo.png" alt="佐久間医院">
+      <div class="logo-text">
+        <span class="name">佐久間医院</span>
+        <span class="specialty">耳鼻咽喉科</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#features">当院について</a>
+      <a href="#doctor">院長紹介</a>
+      <a href="#services">診療内容</a>
+      <a href="#access">アクセス</a>
+    </nav>
+
+    <a href="tel:0339175630" class="header-tel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      03-3917-5630
+    </a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">巣鴨・とげぬき地蔵そば</span>
+      <h1>耳・鼻・のどの<br><span>専門医が</span><br>丁寧に診察</h1>
+      <p>大学病院での豊富な経験を活かし、<br>お一人おひとりに寄り添った診療をご提供します。<br>1948年開業、地域に根ざした耳鼻咽喉科です。</p>
+      <div class="hero-actions">
+        <a href="#access" class="btn-primary">アクセスを確認</a>
+        <a href="#services" class="btn-outline">診療内容を見る</a>
+      </div>
+    </div>
+
+    <div class="hero-card" id="hours">
+      <p class="hero-card-title">診療時間</p>
+      <table class="hours-table">
+        <tbody>
+          <tr>
+            <td>月・火・水・金</td>
+            <td>
+              <span class="dot dot-open"></span>午前 9:00〜13:00<br>
+              <span class="dot dot-open"></span>午後 15:30〜18:30
+            </td>
+          </tr>
+          <tr>
+            <td>木・土</td>
+            <td>
+              <span class="dot dot-open"></span>午前 9:00〜13:00<br>
+              <span class="dot dot-closed"></span>午後 休診
+            </td>
+          </tr>
+          <tr>
+            <td>日・祝</td>
+            <td><span class="dot dot-closed"></span>休診</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--gray-100);">
+        <p style="font-size: 13px; color: var(--gray-600);">
+          📍 東京都豊島区巣鴨3-18-26<br>
+          📞 <a href="tel:0339175630" style="color: var(--teal-600); font-weight: 600;">03-3917-5630</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTO STRIP ===== -->
+<div class="photo-strip">
+  <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/top_11.jpg" alt="医院の様子1">
+  <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/top_21.jpg" alt="医院の様子2">
+  <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/top_31.jpg" alt="医院の様子3">
+  <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/top_41.jpg" alt="医院の様子4">
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <p class="section-label">当院の特長</p>
+    <h2 class="section-title">安心できる医療を、地域に</h2>
+    <p class="section-subtitle">開業から70年以上、地域の皆さまの耳・鼻・のどを守り続けてきました。</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/1-11.png" alt="">
+        </div>
+        <h3>大学病院仕込みの専門知識</h3>
+        <p>大学病院での豊富な診療経験をもつ院長が、専門的な視点でしっかり診察します。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/21.png" alt="">
+        </div>
+        <h3>わかりやすい説明</h3>
+        <p>図やメモを活用し、患者さんに病状や治療方針をわかりやすくお伝えします。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/31.png" alt="">
+        </div>
+        <h3>地域に根ざした診療</h3>
+        <p>1948年から巣鴨で開業。長年にわたり地域の皆さまの健康を支えてきました。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCTOR ===== -->
+<section class="doctor" id="doctor" style="padding: 80px 1.5rem;">
+  <div class="doctor-inner">
+    <div class="doctor-photo">
+      <img src="https://sakumaiin.com/wp-content/uploads/2020/02/doctor_380.png" alt="院長 佐久間先生">
+    </div>
+    <div class="doctor-content">
+      <p class="section-label">院長紹介</p>
+      <p class="doctor-name">佐久間 院長</p>
+      <p class="doctor-title">耳鼻咽喉科専門医</p>
+      <p>大学病院での長年の診療経験を経て、地域医療に貢献するため巣鴨にて開業。耳・鼻・のどの疾患全般に対応し、特にアレルギー性鼻炎や花粉症の治療に注力しています。</p>
+      <p>患者さんお一人おひとりに向き合い、図やメモを活用したわかりやすい説明を心がけています。小さなお子さまからご高齢の方まで、安心して受診いただける環境づくりを大切にしています。</p>
+      <div class="doctor-banner">
+        <img src="https://sakumaiin.com/wp-content/uploads/2020/02/sakuma_banar.png" alt="佐久間医院バナー">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <p class="section-label">診療内容</p>
+    <h2 class="section-title">こんな症状はご相談ください</h2>
+    <p class="section-subtitle">耳・鼻・のどに関する幅広い疾患に対応しています。</p>
+
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-num">耳</div>
+        <div>
+          <h3>耳の疾患</h3>
+          <p>中耳炎、外耳炎、難聴、耳鳴り、めまいなど</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">鼻</div>
+        <div>
+          <h3>鼻の疾患・アレルギー</h3>
+          <p>花粉症、鼻アレルギー、副鼻腔炎（蓄膿症）、鼻づまり</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">喉</div>
+        <div>
+          <h3>のどの疾患</h3>
+          <p>扁桃炎、咽頭炎、声がれ、のどの痛みなど</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num" style="font-size: 11px;">免疫</div>
+        <div>
+          <h3>舌下免疫療法</h3>
+          <p>スギ花粉症・ダニアレルギーに対する根治を目指した治療法。継続的な体質改善を目指します。</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num" style="font-size: 11px;">小児</div>
+        <div>
+          <h3>小児耳鼻科</h3>
+          <p>お子さまの耳・鼻・のどの疾患に対応。急性中耳炎や繰り返す鼻炎もご相談ください。</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num" style="font-size: 11px;">検査</div>
+        <div>
+          <h3>各種検査・処置</h3>
+          <p>聴力検査、内視鏡検査、アレルギー検査など専門的な検査・処置を行います。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLINIC INTERIOR ===== -->
+<section class="interior">
+  <div class="section-inner">
+    <div class="interior-grid">
+      <div class="interior-img">
+        <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/innai_matome1.jpg" alt="院内の様子">
+      </div>
+      <div class="interior-content">
+        <p class="section-label">院内紹介</p>
+        <h2 class="section-title">清潔で落ち着いた<br>診療環境</h2>
+        <p>患者さんがリラックスして受診いただけるよう、清潔で明るい院内環境を整えています。</p>
+        <p>待合室からも快適にお過ごしいただけるよう配慮しており、プライバシーにも配慮した診察室でゆっくりとご相談いただけます。</p>
+        <ul class="interior-list">
+          <li>バリアフリー対応の設備</li>
+          <li>お子さまも安心できる待合室</li>
+          <li>最新の診療機器を完備</li>
+          <li>駐車場あり（近隣）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section class="access" id="access">
+  <div class="section-inner">
+    <p class="section-label">アクセス・お問い合わせ</p>
+    <h2 class="section-title">診療場所・お問い合わせ</h2>
+
+    <div class="access-grid">
+      <div>
+        <div class="access-info-group">
+          <h3>住所</h3>
+          <p>〒170-0012<br>東京都豊島区巣鴨3-18-26</p>
+        </div>
+        <div class="access-info-group">
+          <h3>電話番号</h3>
+          <p><a href="tel:0339175630" style="color: var(--teal-600); font-size: 1.3rem; font-weight: 700; text-decoration: none;">03-3917-5630</a></p>
+        </div>
+        <div class="access-info-group">
+          <h3>最寄り駅</h3>
+          <p>
+            JR山手線 巣鴨駅 徒歩7分<br>
+            都営三田線 巣鴨駅 徒歩5分<br>
+            巣鴨とげぬき地蔵 すぐそば
+          </p>
+        </div>
+        <div class="access-info-group">
+          <h3>診療時間</h3>
+          <p>
+            月・火・水・金：午前 9:00〜13:00 ／ 午後 15:30〜18:30<br>
+            木・土：午前 9:00〜13:00のみ<br>
+            日・祝：休診
+          </p>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.017285963063!2d139.7356!3d35.7337!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d50d4fa7a4f%3A0x0!2z5p2x5Lqs6YO95LmF5bO25Yy65p2x6Lev5rGg6Ii55qC5L-d77yT4oiS5YuJ77yX!5e0!3m2!1sja!2sjp!4v1620000000000!5m2!1sja!2sjp"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="佐久間医院 地図">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-image">
+    <img src="https://sakumaiin.com/wp-content/uploads/tcd-w/footer-image.png" alt="">
+  </div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="name">佐久間医院</p>
+      <p>耳鼻咽喉科専門医として、地域の皆さまの健康を1948年からサポートしています。耳・鼻・のどのことはお気軽にご相談ください。</p>
+    </div>
+    <div class="footer-col">
+      <h4>診療内容</h4>
+      <p>耳の疾患</p>
+      <p>鼻・アレルギー疾患</p>
+      <p>のどの疾患</p>
+      <p>舌下免疫療法</p>
+      <p>小児耳鼻科</p>
+    </div>
+    <div class="footer-col">
+      <h4>アクセス</h4>
+      <p>東京都豊島区巣鴨3-18-26</p>
+      <a href="tel:0339175630">03-3917-5630</a>
+      <p style="margin-top: 0.5rem;">JR・都営三田線 巣鴨駅</p>
+      <p>とげぬき地蔵そば</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 佐久間医院 All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
